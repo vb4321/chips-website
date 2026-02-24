@@ -1,0 +1,100 @@
+// Product Data
+const products = [
+    {
+        id: 1,
+        name: "Classic Salted Chips",
+        category: "chips",
+        price: 2.99,
+        image: "https://images.unsplash.com/photo-1566478989037-eec170784d0b?auto=format&fit=crop&w=500&q=60"
+    },
+    {
+        id: 2,
+        name: "Spicy Jalapeño Chips",
+        category: "chips",
+        price: 3.49,
+        image: "https://images.unsplash.com/photo-1600952841320-db92ec4047ca?auto=format&fit=crop&w=500&q=60"
+    },
+    {
+        id: 3,
+        name: "Choco Digestive Biscuits",
+        category: "biscuits",
+        price: 4.50,
+        image: "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=500&q=60"
+    },
+    {
+        id: 4,
+        name: "Vanilla Cream Biscuits",
+        category: "biscuits",
+        price: 3.99,
+        image: "https://images.unsplash.com/photo-1559631658-138a58455267?auto=format&fit=crop&w=500&q=60"
+    },
+    {
+        id: 5,
+        name: "Sour Cream & Onion",
+        category: "chips",
+        price: 2.99,
+        image: "https://images.unsplash.com/photo-1621447504864-d8686e12698c?auto=format&fit=crop&w=500&q=60"
+    },
+    {
+        id: 6,
+        name: "Oatmeal Raisin Cookies",
+        category: "biscuits",
+        price: 5.00,
+        image: "https://images.unsplash.com/photo-1499636138143-bd649043ea80?auto=format&fit=crop&w=500&q=60"
+    }
+];
+
+// Cart Count
+let cartCount = 0;
+
+// Render Products
+const productList = document.getElementById('product-list');
+
+function displayProducts(items) {
+    productList.innerHTML = items.map(product => `
+        <div class="product-card">
+            <img src="${product.image}" alt="${product.name}">
+            <div class="product-info">
+                <h3>${product.name}</h3>
+                <div class="price">$${product.price.toFixed(2)}</div>
+                <button class="add-btn" onclick="addToCart()">Add to Cart</button>
+            </div>
+        </div>
+    `).join('');
+}
+
+// Initial Load
+displayProducts(products);
+
+// Filter Function
+function filterProducts(category) {
+    // Update Button Styles
+    const buttons = document.querySelectorAll('.filter-btn');
+    buttons.forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+
+    // Filter Logic
+    if (category === 'all') {
+        displayProducts(products);
+    } else {
+        const filtered = products.filter(p => p.category === category);
+        displayProducts(filtered);
+    }
+}
+
+// Add to Cart Logic
+function addToCart() {
+    cartCount++;
+    document.getElementById('cart-count').innerText = cartCount;
+    alert("Item added to cart!");
+}
+
+// Smooth Scroll for Nav Links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+            behavior: 'smooth'
+        });
+    });
+});
